@@ -1,6 +1,6 @@
 module github.com/SpecterOps/AzureHound/v2
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1
