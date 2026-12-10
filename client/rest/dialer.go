@@ -3,6 +3,7 @@ package rest
 import (
 	"bufio"
 	"crypto/tls"
+	"encoding/base64"
 	"fmt"
 	"net"
 	"net/http"
@@ -52,7 +53,7 @@ func (s proxyDialer) Dial(network string, addr string) (net.Conn, error) {
 	} else {
 		req.Close = false
 		if s.user != "" {
-			req.SetBasicAuth(s.user, s.pass)
+			req.Header.Set("Proxy-Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(s.user+":"+s.pass)))
 		}
 
 		// Write request over proxy connection
@@ -63,7 +64,7 @@ func (s proxyDialer) Dial(network string, addr string) (net.Conn, error) {
 
 		res, err := http.ReadResponse(bufio.NewReader(conn), req)
 		defer func() {
-			if res.Body != nil {
+			if res != nil && res.Body != nil {
 				res.Body.Close()
 			}
 		}()
