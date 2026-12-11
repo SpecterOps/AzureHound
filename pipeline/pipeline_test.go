@@ -36,7 +36,7 @@ func TestBatch(t *testing.T) {
 		in <- "bar"
 
 		in <- "bazz"
-		time.Sleep(5 * time.Millisecond)
+		time.Sleep(10 * time.Millisecond)
 
 		in <- "buzz"
 
